@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-11-28T22:33:17+00:00Z",
+  "updated_at": "2026-11-29T22:49:02+00:00Z",
   "fx": {
     "base": "USD",
     "rates": {
       "USD": 1,
-      "EUR": 0.913612,
-      "GBP": 0.76304,
-      "JPY": 159.521535,
-      "CNY": 6.670928,
-      "INR": 92.976116
+      "EUR": 0.913638,
+      "GBP": 0.76313,
+      "JPY": 159.51762,
+      "CNY": 6.674992,
+      "INR": 92.944558
     },
-    "as_of": "Sat, 28 Nov 2026 00:02:31 +0000"
+    "as_of": "Sun, 29 Nov 2026 00:02:31 +0000"
   },
   "scrape_status": {
     "fx": "ok",
@@ -318,7 +318,7 @@
       "note": "缓存写 $12.50；Fast mode 约 2 倍价；Batch/Flex 另有折扣档",
       "source": "https://developers.openai.com/api/docs/pricing",
       "auto": "openai",
-      "as_of": "2026-11-28"
+      "as_of": "2026-11-29"
     },
     {
       "vendor": "openai",
@@ -439,7 +439,7 @@
       "note": "输入 <32K：4/18；≥32K：6/22（元/百万 tokens）",
       "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
       "auto": "bigmodel",
-      "as_of": "2026-11-28"
+      "as_of": "2026-11-29"
     },
     {
       "vendor": "zhipu",
