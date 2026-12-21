@@ -3,33 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>坦克大战 · 赤砂防线</title>
+<title>坦克大战 · 山谷防线</title>
 <style>
 *{box-sizing:border-box;touch-action:manipulation}
-body{margin:0;min-height:100dvh;display:grid;place-content:center;background:radial-gradient(ellipse at top,#263e42,transparent 70%),repeating-linear-gradient(120deg,#101a20 0 1px,#0d151a 1px 18px);color:#f7eedb;font:15px system-ui,sans-serif}
-main{width:min(94vw,620px,76dvh)}
-header,footer,#controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
-header{margin-bottom:12px;font-weight:900;letter-spacing:2px}
-header strong{flex:1;color:#ffbd66}
-button{cursor:pointer;color:inherit;background:#203138;border:1px solid #496067;border-radius:6px;padding:9px 13px;font:bold 14px system-ui;touch-action:none;user-select:none}
-button:hover,button:focus-visible{border-color:#ffbd66}
-button:active,.pressed{background:#ae522c}
-#wrap{position:relative;box-shadow:0 22px 65px #0009;outline:1px solid #50636a;container-type:inline-size}
-canvas{image-rendering:pixelated;width:100%;display:block}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;background:#101d24ef;text-align:center;font-size:3cqw}
+body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#80bdbd url(art/valley.webp) center/cover no-repeat;color:#522b19;font:600 15px system-ui,sans-serif}
+main{width:min(92vw,690px,calc((100dvh - 130px)*.89))}
+header,footer,#controls{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{margin-bottom:14px}
+header strong{flex:1}
+button,header,footer,.board{
+  color:#562911;border:3px solid #542711;border-radius:9px;
+  background:linear-gradient(#ffe49a,#ffc36b);
+  box-shadow:inset 0 2px #fff1b6,inset 0 -3px #cc7837,0 3px #552615;
+}
+header,footer{padding:6px 10px}
+button{cursor:pointer;padding:7px 11px;font:800 14px system-ui;touch-action:none;user-select:none}
+button:hover,button:focus-visible{filter:brightness(1.1);outline:2px solid #fff2a7}
+button:active,.pressed{transform:translateY(2px);filter:brightness(.86)}
+#wrap{position:relative;container-type:inline-size;border-radius:5px;box-shadow:0 0 0 3px #542911,0 0 0 7px #d28a42,0 0 0 10px #542911,0 14px 25px #35171180}
+canvas{display:block;width:100%;border-radius:5px}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;background:#282115bd;text-align:center;font-size:3.4cqw;color:#fff1bd}
 .hidden{display:none!important}
-#title{background:#102027;justify-content:flex-start;overflow:hidden}
-svg{width:100%;height:46%;flex:none}
-h1{position:absolute;top:4%;font-size:10cqw;font-weight:1000;letter-spacing:.1em;margin:0;color:#172329;transform:skew(-9deg)}
-small{font:700 2.4cqw monospace;letter-spacing:.28em;color:#ffbc72}
+body:has(#title:not(.hidden)) :is(header,footer,#controls,canvas){display:none}
+body:has(#title:not(.hidden)) #wrap{box-shadow:none}
+#title{position:relative;background:none;gap:2cqw}
+#title img{width:100%;filter:drop-shadow(0 7px 3px #41270966)}
+.board{width:81%;padding:3cqw 4cqw 3.5cqw;border:4px solid #593116;background:repeating-linear-gradient(0deg,#ce894321 0 2px,transparent 2px 13px),linear-gradient(#ffdf94,#efac54);box-shadow:inset 0 0 0 3px #ffde88,0 0 0 4px #9e5526,0 0 0 7px #552311,0 12px 17px #331c1480}
+#mission{font-size:3.25cqw;text-shadow:0 1px #ffecac}
+#levels{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw;margin:2.4cqw 0 3cqw}
+#levels button{padding:1.2cqw 0;font:900 3.4cqw monospace;border:2px solid #873d1e;background:#fff0b7;box-shadow:inset 0 -3px #e8aa56,0 2px #873d1e}
+#levels .won{color:#37602c}
+#levels button[aria-pressed=true],#startBtn,#resumeBtn,#nextBtn,#restartBtn{background:linear-gradient(#9bbf44,#508634);color:#fffad2;text-shadow:0 2px #355125;box-shadow:inset 0 3px #c9e66e,inset 0 -4px #346229,0 3px #532811;border-color:#422b15}
+.overlay button{font-size:3.4cqw;padding:1.7cqw 6cqw}
+#startBtn{width:85%;letter-spacing:.12em;font-size:4cqw}
 .big{font-size:6cqw;font-weight:900}
-.overlay button{background:#ffb55e;color:#192125;padding:2.3cqw 6cqw;font-size:3.4cqw;border:none;box-shadow:0 4px #b45b30}
-.overlay button:hover{background:#ffd295}
-#levels{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw;width:85%}
-#levels button{background:#20373e;box-shadow:none;color:#e3e7db;padding:1.4cqw 0;font:700 3cqw monospace;border:1px solid transparent}
-#levels button[aria-pressed=true]{color:#ffc578;border-color:currentColor}
-#levels .won{color:#79ddbc}
-footer{font-size:13px;color:#b0c5c7;margin-top:14px}
+footer{font-size:13px;margin-top:16px;padding:10px}
 #controls{display:none}
 @media(pointer:coarse),(max-width:650px){
 main{width:min(96vw,calc((100dvh - 210px)*.89))}
@@ -43,42 +51,29 @@ header{font-size:13px;letter-spacing:0}
 main{width:calc((100dvh - 60px)*.89)}
 #controls{position:fixed;inset:auto 2vw 10vh;pointer-events:none}#controls button{pointer-events:auto}
 }
+@media(max-width:650px),(pointer:coarse){
+  body:has(#title:not(.hidden)) main{width:min(94vw,82dvh)}
+  header{padding:4px;gap:3px}
+  header button{font-size:12px;padding:6px}
+  header strong{font-size:0}
+  header strong::after{content:"山谷防线";font-size:13px}
+  #wrap{box-shadow:0 0 0 4px #542911}
+  #fire{color:#fff5c3}
+}
+@media(max-height:450px){header strong{display:none}header{margin-bottom:6px}}
 </style>
 </head>
 <body>
 <main>
-<header><strong>◈ 赤砂防线</strong><button id="sound">声音 开</button><button id="hold">暂停</button></header>
+<header><strong>守护蓝色核心</strong><button id="pace">加速 1.25×</button><button id="sound">声音 开</button><button id="hold">暂停</button></header>
 <div id="wrap">
 <canvas id="game" width="520" height="580"></canvas>
 <div id="title" class="overlay">
-<svg viewBox="0 0 130 66" shape-rendering="crispEdges" aria-hidden="true">
-<defs>
-<g id="wheel"><path fill="#68766b" d="M-3-4H3V-3H4V3H3V4H-3V3H-4V-3H-3Z"/><path fill="#273338" d="M-2-3H2V-2H3V2H2V3H-2V2H-3V-2H-2Z"/><path fill="#c7b680" d="M-1-1h2v2h-2z"/></g>
-<g id="cloud" fill="#fff0b3"><path d="M0 0h4v-2h6v-2h9v2h4v2h8v2H0zM5 4h13v1H5z"/></g>
-</defs>
-<path fill="#ffbd6a" d="M0 0H130V66H0z"/>
-<path fill="#ff9958" d="M0 20H130V66H0z"/>
-<path fill="#ef7144" d="M0 33H130V66H0z"/>
-<path fill="#ffeb99" d="M92 15h10v2h4v3h3v4h2v11h-2v4h-3v3H88v-3h-3v-4h-2V24h2v-4h3v-3h4z"/>
-<use href="#cloud" x="-5" y="15"/><use href="#cloud" x="107" y="23"/>
-<path fill="#b04b3c" d="M0 26h8v3h6v5h8v5h14v7h57v-4h12v-5h7v-7h5v-3h13v39H0Z"/>
-<path fill="#663441" d="M0 39h10v4h7v5h8v6h69v-4h16v-4h13v-6h7v26H0Z"/>
-<path fill="#14232c" d="M0 56h12v2h12v2h65v-2h13v-3h15v-2h13v13H0Z"/>
-<path fill="#14232c" d="M35 18h1v9h1v8h2v-9h1v7h8v-6h14v4h7v2h7v2h10v-2h12v-2h8v-2h12v7h-10v1h-8v2H88v2H77v2h8v2h7v2h6v6h-5v3h-4v3h-4v3H29v-2h-5v-3h-4v-4h-4v-6h4v-4h11v-7h4z"/>
-<path fill="#8ca178" d="M50 29h10v2H50zM36 35h8v-2h22v2h5v2h4v5H33v-4h3zM77 37h11v-2h12v-2h6v2h-6v2H88v2H77zM108 31h8v2h-8z"/>
-<path fill="#435a51" d="M36 38h32v2h5v2H34v-2h2zM22 45h61v2h6v2h6v2H19v-3h3z"/>
-<path fill="#ced399" d="M44 33h21v1H44zM36 35h7v1h-7zM22 45h59v1H22zM25 47h3v2h-3zM49 47h3v2h-3zM72 47h3v2h-3z"/>
-<path fill="#ffca54" d="M50 37h3v2h-2v2h-3v-2h2zM56 37h3v2h-2v2h-3v-2h2zM85 47h5v2h-5z"/>
-<path fill="#15262e" d="M37 46h1v5h-1zM60 46h1v5h-1zM80 46h1v5h-1zM63 36h6v2h-6z"/>
-<path fill="#85fada" d="M64 36h4v1h-4z"/>
-<use href="#wheel" x="32" y="56"/><use href="#wheel" x="42" y="56"/><use href="#wheel" x="52" y="56"/><use href="#wheel" x="62" y="56"/><use href="#wheel" x="72" y="56"/><use href="#wheel" x="82" y="56"/>
-<path fill="#ffaf55" d="M5 52h4v1H5zM11 54h2v1h-2zM102 52h6v1h-6zM116 49h4v1h-4z"/>
-</svg>
-<h1>坦克大战</h1>
-<small>RED DUNE / DEFENSE</small>
+<img src="art/sign.webp" alt="坦克大战" width="1774" style="height:auto">
+<div class="board">
 <div id="mission"></div><div id="levels"></div>
 <button id="startBtn">开始战斗</button>
-<div>守住蓝色核心 · 连续击毁获得倍分 · 每四关迎战首领</div>
+</div>
 </div>
 <div id="pause" class="overlay hidden"><div class="big">已暂停</div><button id="resumeBtn">继续</button><button class="home">返回选关</button></div>
 <div id="gameover" class="overlay hidden"><div class="big">防线失守</div><div id="finalScore"></div><button id="restartBtn">重试本关</button><button class="home">返回选关</button></div>
@@ -110,7 +105,7 @@ main{width:calc((100dvh - 60px)*.89)}
 
   // 每行描述左半幅（含中线），奇数行之间保留横向机动通道。
   const missions = [
-    ['前哨沙丘','.BB.T.B','.B..S..','..BB.BB','.T.B...','.B..B.T'],
+    ['风车草甸','.BB.T.B','.B..S..','..BB.BB','.T.B...','.B..B.T'],
     ['渡口伏击','.TT.B..','WW.B.S.','.BB.T.B','.S.WW..','..B..BB'],
     ['钢铁走廊','.S.B.S.','.S.T.B.','.B.S.T.','.T.S.B.','.B.B.S.'],
     ['破阵者','.B.T.B.','..SS.B.','.B..T..','T.BB.S.','.S..B.B'],
@@ -121,7 +116,7 @@ main{width:calc((100dvh - 60px)*.89)}
     ['盐湖堤坝','.WW.B.W','.B.W.T.','W.T.B.S','.WW.B..','.S.T.WW'],
     ['峡谷猎场','B.T.S.B','.BB.T.S','.S.T.B.','B..S.TT','.TT.B.S'],
     ['封锁线','.BB.S.T','.S.BB.W','W.T.S.B','.SB.B.S','.B.T.S.'],
-    ['赤砂终局','.ST.B.S','B.W.T.B','.S.B.S.','TT.S.BB','.B.S.T.']
+    ['山谷终局','.ST.B.S','B.W.T.B','.S.B.S.','TT.S.BB','.B.S.T.']
   ];
   const LEVELS = missions.map(([, ...bands], i) => {
     const rows = Array(13).fill('.............');
@@ -718,45 +713,109 @@ main{width:calc((100dvh - 60px)*.89)}
     ctx.fillRect(b.x - 1, b.y - 1, 2, 2);
   }
 
-  function drawTile(c, r) {
-    const x = c * TILE, y = r * TILE, t = map[r][c];
-    if (t === BRICK) {
-      ctx.fillStyle = '#b5571f';
-      ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#b66547';
-      ctx.fillRect(x + 1, y + 1, TILE - 2, TILE - 2);
-      ctx.fillStyle = '#69382d';
-      // 砖缝
-      ctx.fillRect(x, y + 12, TILE, 2); ctx.fillRect(x, y + 26, TILE, 2);
-      ctx.fillRect(x + 20, y, 2, 12); ctx.fillRect(x + 10, y + 14, 2, 12);
-      ctx.fillRect(x + 30, y + 14, 2, 12); ctx.fillRect(x + 20, y + 28, 2, 12);
-    } else if (t === STEEL) {
-      ctx.fillStyle = '#b8bcc4';
-      ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#dfe3ea';
-      ctx.fillRect(x + 2, y + 2, TILE - 4, TILE - 4);
-      ctx.fillStyle = '#7c828c';
-      ctx.fillRect(x + 2, y + 2, TILE - 4, 3);
-      ctx.fillStyle = '#a0a6b0';
-      ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
-    } else if (t === WATER) {
-      ctx.fillStyle = '#186375';
-      ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = '#3590a3';
-      ctx.fillRect(x + 2, y + 8, TILE - 4, 4);
-      ctx.fillRect(x + 2, y + 24, TILE - 4, 4);
+  // 地表只在换关时生成。装饰随机数独立，避免改变敌军与道具的随机序列。
+  let ground, groundLevel;
+  function landscape() {
+    if (groundLevel === level) return ground;
+    groundLevel = level;
+    ground = document.createElement('canvas');
+    ground.width = ground.height = GAME_W;
+    const g = ground.getContext('2d');
+    let seed = level * 917;
+    const pick = n => Math.floor((seed = seed*16807 % 2147483647)/2147483647*n);
+    const grass = [
+      ['#8eb84c','#9abe51','#b0c957','#7aa044'],
+      ['#75a953','#85b65c','#a5c961','#618f4b'],
+      ['#b1b04f','#c9bc54','#d4c45c','#9da047']
+    ][(level-1)%3];
+    const path = ['#e3b66c','#e8bd77','#f0c981','#cd995c'];
+    function plot(x,y,w,h,color) {
+      g.fillStyle=color; g.fillRect(x,y,w,h);
+    }
+    for(let y=0;y<520;y+=2) for(let x=0;x<520;x+=2) {
+      const bend = Math.sin(y/41+level)*6 + Math.sin(y/16)*3;
+      const dx = Math.abs((x+100+bend)%120-60);
+      const dy = Math.abs((y+60+6*Math.sin(x/32+level))%160-80);
+      const road = Math.min(dx,dy) < 13+pick(6);
+      const field = Math.sin(x/32+y/11)+Math.cos(y/26-x/15)+pick(10)/12;
+      const tone = field > 1 ? 1 : 0;
+      plot(x,y,2,2,(road?path:grass)[pick(15)===0?2:tone]);
+    }
+    const pixels=g.getImageData(0,0,520,520).data;
+    for(let i=0;i<4100;i++) {
+      const x=pick(520), y=pick(520);
+      const sand=pixels[(y*520+x)*4]>218;
+      if(sand) {
+        plot(x,y,2+pick(4),1,path[3]);plot(x,y-1,2,1,'#f5d790');
+      } else {
+        plot(x,y,3,2,grass[3]); plot(x-1,y-2,1,3,grass[3]);plot(x+2,y-2,1,2,grass[2]);
+        if(!pick(14)){
+          const flower=['#fff5c3','#ffbf43','#f68866'][pick(3)];
+          plot(x-2,y-3,5,2,flower);plot(x,y-4,2,4,flower);plot(x,y-3,1,1,'#a85729');
+        }
+      }
+    }
+    return ground;
+  }
+
+  function drawTile(c,r) {
+    const t=map[r][c];
+    if (t!==BRICK && t!==STEEL && t!==WATER) return;
+    const x=c*TILE, y=r*TILE;
+    function box(a,b,w,h,color) {
+      ctx.fillStyle=color; ctx.fillRect(x+a,y+b,w,h);
+    }
+    if(t===WATER) {
+      box(0,0,40,40,'#3a95ab');
+      for(let i=0;i<6;i++) {
+        const left=(c*7+r*13+i*11)%26;
+        box(left,i*6+3,11,2,i%2?'#6ecac9':'#36829b');
+        box(left+4,i*6+3,4,1,'#baeee0');
+      }
+      if(map[r-1]?.[c]!==WATER) {box(0,0,40,4,'#855735');box(0,4,40,2,'#255e79');}
+      if(map[r+1]?.[c]!==WATER) box(0,37,40,3,'#9bdaaf');
+      if(map[r][c-1]!==WATER) box(0,0,2,40,'#356c65');
+      if(map[r][c+1]!==WATER) box(38,0,2,40,'#356c65');
+      return;
+    }
+    box(2,5,39,39,'#38271255');
+    if(t===STEEL) {
+      box(0,0,40,40,'#373d49');box(2,2,36,32,'#8798a2');
+      box(2,2,36,3,'#c6d8cd');box(5,7,30,24,'#566978');
+      box(6,8,28,21,'#81929d');
+      for(const a of [3,33]) for(const b of [4,29]){
+        box(a,b,4,4,'#3c4348');box(a,b,3,2,'#dbd8b6');
+      }
+      return;
+    }
+    box(0,0,40,40,'#633622');
+    for(let j=0;j<4;j++) for(let k=j%2?-10:0;k<40;k+=20) {
+      const a=Math.max(k,0),w=Math.min(k+20,40)-a-1,b=10*j;
+      const orange=(a+j+c+r)%3;
+      box(a,b,w,9,['#be6740','#b45b37','#cb7946'][orange]);
+      box(a+1,b,w-2,2,j===0?'#ffce83':'#eb985e');
+      box(a,b+8,w,1,'#8c4029');
+      box(a+3,b+4,4,1,'#df8651');
+    }
+    if(map[r-1]?.[c]!==BRICK){
+      box(0,0,40,4,'#afbb4f');box(0,0,40,1,'#e2df75');
+      for(let i=0;i<5;i++)box(7*i+2,3,4,(i+r+c)%4,'#809438');
     }
   }
 
-  function drawTree(c, r) {
-    const x = c * TILE, y = r * TILE;
+  function drawTree(c,r) {
+    const x=c*TILE,y=r*TILE;
     ctx.save();
-    if (player && Math.abs(player.x-x)<36 && Math.abs(player.y-y)<36) ctx.globalAlpha=.45;
-    for (const [dx,dy] of [[10,12],[27,10],[12,28],[29,26],[19,19]]) {
-      ctx.fillStyle='#163e38'; ctx.fillRect(x+dx-10,y+dy-8,20,19);
-      ctx.fillStyle='#357256'; ctx.fillRect(x+dx-9,y+dy-9,17,15);
-      ctx.fillStyle='#60915f'; ctx.fillRect(x+dx-7,y+dy-9,10,6);
-      ctx.fillStyle='#90b871'; ctx.fillRect(x+dx-5,y+dy-8,4,3);
+    if(player && Math.abs(player.x-x)<36 && Math.abs(player.y-y)<36) ctx.globalAlpha=.45;
+    const colors=['#264e34','#387039','#5e9532','#88b940','#c3d855'];
+    for(const [a,b] of [[11,25],[28,25],[21,30],[10,14],[31,14],[20,10],[20,20]]) {
+      for(let n=0;n<5;n++) {
+        const size=10-n*2;
+        ctx.fillStyle=colors[n];
+        ctx.fillRect(x+a-size-n,y+b-size-n,size*2,size*1.5);
+        ctx.fillRect(x+a-size+3-n,y+b-size-2-n,Math.max(2,size*2-6),size*2);
+      }
+      ctx.fillStyle='#ffdb6a';ctx.fillRect(x+a+2,y+b-5,3,2);
     }
     ctx.restore();
   }
@@ -794,18 +853,18 @@ main{width:calc((100dvh - 60px)*.89)}
   }
 
   function drawHUD() {
-    ctx.fillStyle = '#102027';
+    ctx.fillStyle = '#59351f';
     ctx.fillRect(0,0,520,60);
     ctx.textBaseline = 'middle';
     const stats = [
       [14,'战区 '+String(level).padStart(2,'0'),missions[level-1][0],'#ffbe69'],
       [155,'战绩',String(score).padStart(6,'0'),'#fff0d5'],
       [291,'装甲','◆ × '+lives,'#80e3cc'],
-      [408,'剩余敌军',totalEnemies-enemiesKilled,'#ff8262']
+      [408,'剩余敌军',totalEnemies-enemiesKilled,'#ffb685']
     ];
     for (const [x,label,value,color] of stats) {
       ctx.font='bold 12px system-ui';
-      ctx.fillStyle='#a2b7bb'; ctx.fillText(label,x,15);
+      ctx.fillStyle='#ffe7ab'; ctx.fillText(label,x,15);
       ctx.font='900 20px system-ui';
       ctx.fillStyle=color; ctx.fillText(value,x,37);
     }
@@ -820,14 +879,7 @@ main{width:calc((100dvh - 60px)*.89)}
     ctx.save();
     ctx.translate(0, HUD_H);
 
-    // 地面
-    ctx.fillStyle = ['#293435','#283944','#273a33','#352f38'][(level-1)%4];
-    ctx.fillRect(0,0,GAME_W,GAME_H);
-    ctx.fillStyle='#ffffff09';
-    for (let i=0;i<520;i+=40) {
-      ctx.fillRect(i,0,1,520); ctx.fillRect(0,i,520,1);
-      for (let j=0;j<520;j+=40) ctx.fillRect(i+5,j+6,3,2);
-    }
+    ctx.drawImage(landscape(),0,0);
 
     // 普通地块（非树）
     for (let r = 0; r < ROWS; r++)
@@ -878,15 +930,28 @@ main{width:calc((100dvh - 60px)*.89)}
   }
 
   // ===== 主循环 =====
+  let speed = 1.25;
+  el('pace').onclick = () => {
+    speed = speed === 1 ? 1.25 : 1;
+    el('pace').textContent = speed === 1 ? '标准 1×' : '加速 1.25×';
+  };
+  let elapsed = 0;
   let last = performance.now();
   function loop(now) {
-    let dt = (now - last) / 1000;
+    const dt = Math.min(.1, (now-last)/1000);
     last = now;
-    if (dt > 0.05) dt = 0.05;
-    if (!paused) update(dt);
-    el('hold').disabled = state !== 'playing';
-    if (el('hold').textContent !== (paused ? '继续' : '暂停')) el('hold').textContent = paused ? '继续' : '暂停';
-    if (state !== 'title') render();
+    if (state !== 'title' && !paused) {
+      // 固定物理步长，提速时仍逐步检测碰撞。
+      elapsed += dt * speed;
+      while (elapsed >= 1/60) {
+        update(1/60);
+        elapsed -= 1/60;
+      }
+      render();
+    }
+    const hold = el('hold');
+    if (hold.disabled !== (state !== 'playing')) hold.disabled = state !== 'playing';
+    if (hold.textContent !== (paused ? '继续' : '暂停')) hold.textContent = paused ? '继续' : '暂停';
     requestAnimationFrame(loop);
   }
 
