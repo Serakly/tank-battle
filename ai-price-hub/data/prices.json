@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-25T21:28:41+00:00Z",
+  "updated_at": "2026-12-26T20:17:08+00:00Z",
   "fx": {
     "base": "USD",
     "rates": {
       "USD": 1,
-      "EUR": 0.934272,
-      "GBP": 0.782334,
-      "JPY": 161.934861,
-      "CNY": 6.6887,
-      "INR": 92.954692
+      "EUR": 0.934596,
+      "GBP": 0.781931,
+      "JPY": 161.894087,
+      "CNY": 6.688591,
+      "INR": 92.946475
     },
-    "as_of": "Fri, 25 Dec 2026 00:02:31 +0000"
+    "as_of": "Sat, 26 Dec 2026 00:02:31 +0000"
   },
   "scrape_status": {
     "fx": "ok",
@@ -439,7 +439,7 @@
       "note": "输入 <32K：4/18；≥32K：6/22（元/百万 tokens）",
       "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
       "auto": "bigmodel",
-      "as_of": "2026-12-25"
+      "as_of": "2026-12-26"
     },
     {
       "vendor": "zhipu",
